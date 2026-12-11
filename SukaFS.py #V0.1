@@ -1,62 +1,56 @@
-
+import neopixel
 from time import sleep
 import os
-import shutil
+import json
+import machine
+import gc
+import sys
+
 print("Importing from time")
 sleep(0.1)
 print("Importing os")
 sleep(0.1)
-print("Importing shutil")
+print("Importing json")
+sleep(0.1)
+print("Importing machine")
 sleep(0.1)
 
+print("Iniciando Firmware FS")
+sleep(1)
+print("=----")
+sleep(1)
+print("==---")
+sleep(1)
+print("===--")
+sleep(1)
+print("====-")
+sleep(1)
+print("=====")
+sleep(1)
+print("Firmware FS iniciado.")
+sleep(0.2)
 
-
-
-try:
-    print("Iniciando Firmware FS")
-    sleep(1)
-    print("=----")
-    sleep(1)
-    print("==---")
-    sleep(1)
-    print("===--")
-    sleep(1)
-    print("====-")
-    sleep(1)
-    print("=====")
-    sleep(1)
-    print("Firmware FS iniciado.")
-    sleep(0.2)
-    print("""
+print("""
    ____     __        ____  ____
   / __/_ __/ /_____ _/ __ // __/
- _| |/ // /  '_/ _ `/ /_/ /| |  
-/___//_,_/_//_//_,_//____/___/  
-                                
+ _| |/ // /  '_/ _ `/ /_/ /| |
+/___//_,_/_//_//_,_//____/___/
+
                             By: HormanBY""")
-    user = input("Ingrese su nuevo username: ")
-    passwd = input("Ingrese su contraseña: ")
-    while True:
-      u = input("Login name: ")
-      p = input("Password: ")
-      if p == passwd and u == user:
-          break
-      else:
-        print("Login failed.")
 
 
-except(SyntaxWarning):
-    print("")
-
-
-
+print("Welcome to SukaOS")
 
 while True:
     try:
-        c = input(f"{user}@sukaos >>> ")
+        c = input("rooser@sukaos $_> ")
         partes = c.split()
-        if c == "nmap 127.0.0.1":
-            print("Iniciando nmap")
+
+        if not partes:
+            print("escribe algo maldita")
+
+        elif c == "nmap 127.0.0.1":
+            print("Iniciando nmap (simulacion)")
             sleep(1)
             print("=--")
             sleep(1)
@@ -64,76 +58,110 @@ while True:
             sleep(1)
             print("===")
             print("""Nmap scan report for localhost (127.0.0.1)
-    Host is up (0.000038s latency).
-    All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
-    Not shown: 1000 closed tcp ports (conn-refused)
+Host is up (0.000038s latency).
+All 1000 scanned ports on localhost (127.0.0.1) are in ignored states.
+Not shown: 1000 closed tcp ports (conn-refused)
 
-    Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds
-    """)
-    
+Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds
+""")
+
         elif c == "exit":
             break
-            
+
         elif c == "help":
             print("""Comandos:
-                  nmap 127.0.0.1 es una simulacion de un nmap todavia no completado.
-                  para salir de la terminal es con el comando exit
-                  para ver las specs de tu ESP32 usa sysinfo
-                  para eliminar un archivo es rm
-                  para eliminar un directorio vacio es drm
-                  para eliminar recursivamente un directorio y su contenido es rrm
-                  para moverte a otro directorio es cd
-                  para ver el contenido de un directorio es ls
-                  para ver el contenido de un archivo es cat
-                  para crear directorios es mkdir
-                  para crear archivos es touch
-                  para ver que usuario eres es whoami
-                  para printear algo es echo
+help     - Mostrar comandos
+exit     - Salir de la terminal
+sysinfo  - Informacion del sistema
+mkdir    - Crear directorios
+cd       - Cambiar de directorio
+ls       - Listar archivos
+cat      - Leer archivos
+touch    - Crear archivos
+rm       - Eliminar archivos
+drm      - Eliminar directorios vacios
+whoami   - Mostrar usuario
+echo     - Mostrar texto
+pwd      - Mostrar directorio actual
+mv       - Mover o renombrar archivos
+stat     - Informacion de un archivo
+clear    - Limpiar terminal
+reboot   - Reiniciar ESP32
+df       - Informacion del almacenamiento
 
+nmap 127.0.0.1 - Simulacion
 
+Despues agrego mas comandos.""")
 
-
-
-
-
-
-                  Despues agrego más comandos.""")
         elif c == "sysinfo":
-            print("""OS: SukaOS
-Version: V0.1 alpha
-ESP: ESP32C3 Module
-LDP: Python3.14.10
-=================== """)
-        elif c == "":
-            print("escribe algo maldita")
+            print("OS: SukaOS")
+            print("Version: V0.1 alpha (NPA)")
+            print("Device:", os.uname().machine)
+            print("Interpreter:", sys.implementation.name)
+            print("MicroPython:", sys.version)
+            print("CPU:", machine.freq() // 1000000, "MHz")
+            print("RAM libre:", gc.mem_free() // 1024, "KiB")
+            print("RAM usada:", gc.mem_alloc() // 1024, "KiB")
+            print("===================")
 
         elif partes[0] == "mkdir":
             os.mkdir(partes[1])
+
         elif partes[0] == "cd":
-           os.chdir(partes[1]) 
+            os.chdir(partes[1])
+
         elif partes[0] == "ls":
             print(os.listdir())
+
         elif partes[0] == "cat":
-            open(partes[1], "r").read()
+            with open(partes[1], "r") as archivo:
+                print(archivo.read())
+
         elif partes[0] == "touch":
             open(partes[1], "a").close()
+
         elif partes[0] == "rm":
             os.remove(partes[1])
+
         elif partes[0] == "drm":
             os.rmdir(partes[1])
-        elif partes[0] == "rrm":
-            shutil.rmtree(partes[1])
+
         elif partes[0] == "whoami":
-            print("Un pendejo por usar este firmware :D")
+            print(user)
+
         elif partes[0] == "echo":
             print(" ".join(partes[1:]))
-#ta medio pendejo el echo pero no importa
 
+        elif partes[0] == "pwd":
+            print(os.getcwd())
 
+        elif partes[0] == "mv":
+            os.rename(partes[1], partes[2])
 
+        elif partes[0] == "stat":
+            print(os.stat(partes[1]))
 
+        elif partes[0] == "clear":
+            print("\033[2J\033[H", end="")
 
+        elif partes[0] == "reboot":
+            machine.reset()
+
+        elif partes[0] == "df":
+            mibs = os.statvfs("/")
+            tls = mibs[1] * mibs[2]
+            dfs = mibs[1] * mibs[3]
+            sdd = tls - dfs
+
+            print(f"MiB totales: {tls / 1024**2:.2f}")
+            print(f"MiB usados: {sdd / 1024**2:.2f}")
+            print(f"MiB libres: {dfs / 1024**2:.2f}")
+        
+        
+        
         else:
-            print("Comando equivocado, revisa help para obtener la lista de comandos.")
-    except(OSError,ValueError,SyntaxError,IndexError):
-        print("Error, el root se va a desinstalar en 3 segundos")
+            print("Comando equivocado, revisa help.")
+
+    except (OSError, ValueError, SyntaxError, IndexError) as e:
+        print(f"Skill issue {e}")
+
